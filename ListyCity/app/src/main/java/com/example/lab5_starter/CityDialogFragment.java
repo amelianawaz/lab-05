@@ -17,6 +17,7 @@ public class CityDialogFragment extends DialogFragment {
     interface CityDialogListener {
         void updateCity(City city, String title, String year);
         void addCity(City city);
+        void deleteCity(City city);
     }
     private CityDialogListener listener;
 
@@ -49,7 +50,8 @@ public class CityDialogFragment extends DialogFragment {
 
         String tag = getTag();
         Bundle bundle = getArguments();
-        City city;
+//        City city;
+        final City city;
 
         if (Objects.equals(tag, "City Details") && bundle != null){
             city = (City) bundle.getSerializable("City");
@@ -73,7 +75,15 @@ public class CityDialogFragment extends DialogFragment {
                     } else {
                         listener.addCity(new City(title, year));
                     }
-                })
-                .create();
+                });
+//                .create();
+
+        if (Objects.equals(tag, "City Details") && city != null) {
+            builder.setNeutralButton("Delete", (dialog, which) -> {
+                listener.deleteCity(city);
+            });
+        }
+
+        return builder.create();
     }
 }
